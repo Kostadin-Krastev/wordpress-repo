@@ -6,6 +6,54 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/ico"
     href="<?php bloginfo('template_directory'); ?>/assets/images/favicon.ico"/>
+    <style>
+        .back-help-image {
+            background-image: url('<?php bloginfo("template_directory"); ?>/assets/images/shapetwo2.png');
+            background-size: contain;
+            position: relative;
+            background-repeat: no-repeat;
+            height: 100%;
+            width: 100%;
+            background-position: center;
+
+        }
+
+        .hero-image-container {
+            width: 100%;
+            height: 100%;
+            mask: url('<?php bloginfo("template_directory"); ?>/assets/images/mask1.svg');
+            mask-size: contain;
+            mask-position: center;
+            mask-repeat: no-repeat;
+            -webkit-mask: url('<?php bloginfo("template_directory"); ?>/assets/images/mask1.svg');
+            -webkit-mask-size: contain;
+            -webkit-mask-repeat: no-repeat;
+            -webkit-mask-position: center;
+        }
+
+        .help-image-container {
+            width: 100%;
+            height: 100%;
+            mask: url('<?php bloginfo("template_directory"); ?>/assets/images/shape2-mask.svg');
+            mask-size: contain;
+            mask-position: center;
+            mask-repeat: no-repeat;
+            -webkit-mask: url('<?php bloginfo("template_directory"); ?>/assets/images/shape2-mask.svg');
+            -webkit-mask-size: contain;
+            -webkit-mask-repeat: no-repeat;
+            -webkit-mask-position: center;
+        }
+
+        #back-hero-image {
+            background-image: url('<?php bloginfo("template_directory"); ?>/assets/images/Pattern99.png');
+            background-size: contain;
+            position: relative;
+            background-repeat: no-repeat;
+            height: 100%;
+            width: 100%;
+            background-position: center;
+        }
+    </style>
   <title>Traverse</title>
   <?php wp_head(); ?>
 </head>
