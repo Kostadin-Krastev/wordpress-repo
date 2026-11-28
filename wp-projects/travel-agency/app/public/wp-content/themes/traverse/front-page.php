@@ -1,46 +1,19 @@
 <?php get_header();?>
+<!----------------- HERO SECTION -------------------->
+<?php 
+$args = array (
+  'post_type' => 'hero_section',
+  'post_per_page' => 5 // Max number number of items to retrieve
+);
+
+$custom_query_slide = new WP_Query($args);
+?>
 <section id="hero">
     <div class="quarterCircle"></div>
 
     <div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">
       <div class="carousel-inner">
-
-        <div class="carousel-item">
-          <div class="row">
-            <div class="col-lg-5 col-md-4 ">
-              <div class="hero-text-container">
-
-                <div class="hero-big-text-container">
-                  <div class="hero-title-container">
-                    <h2>
-                      Don't waste a minute !
-                    </h2>
-                    <h1>
-                      The World Travel Agency
-                    </h1>
-                  </div>
-                  <h4>
-                    Organize your tailor-made trip ! We can help you plan your perfect vacation.
-                  </h4>
-                  <div>
-                    <a href="#" class="btn faqButton" role="button">Search Now</a>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="col-lg-7 col-md-8">
-              <div id="back-hero-image" style="background-image: url('assets/images/shapetwo2.png')">
-                <div class="hero-image-container" style="mask: url('assets/images/mask1.svg');-webkit-mask: url('assets/images/mask1.svg')">
-                  <img
-                    src="assets/images/slide_1.jpg"
-                    alt="First slide">
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
+      
         <div class="carousel-item">
           <div class="row">
             <div class="col-lg-5 col-md-4 ">
