@@ -15,30 +15,25 @@ jQuery(document).ready(function ($) {
 });
 
 jQuery(document).ready(function ($) {
-  var myCarousel = $('.carousel');
-  myCarousel.append("<ol class='carousel-indicators'></ol>");
-  var indicators = $('.carousel-indicators');
+  var $carousel = $('#carouselExampleIndicators');
+  var $items = $carousel.find('.carousel-item');
+  var $indicators = $('<ol class="carousel-indicators"></ol>');
 
-  myCarousel
-    .find('.carousel-inner')
-    .children('.carousel-item')
-    .each(function (index) {
-      index === 0
-        ? indicators.append(
-            "<li data-target='#carouselExampleIndicators' data-slide-to='" +
-              index +
-              "' class='active'></li>",
-          )
-        : indicators.append(
-            "<li data-target='#carouselExampleIndicators' data-slide-to='" +
-              index +
-              "'></li>",
-          );
-    });
-  $('.carousel-inner div:first').addClass('active');
-  $('.carousel-item .row:odd').addClass('reverse');
+  $items.each(function (index) {
+    $indicators.append(
+      '<li data-target="#carouselExampleIndicators" data-slide-to="' +
+        index +
+        '"' +
+        (index === 0 ? ' class="active"' : '') +
+        '></li>',
+    );
+  });
 
-  $('.carousel').carousel();
+  $carousel.append($indicators);
+  $items.first().addClass('active');
+  $items.filter(':odd').find('.row').addClass('reverse');
+
+  $carousel.carousel();
 });
 
 jQuery(document).ready(function ($) {
@@ -55,7 +50,7 @@ jQuery(document).ready(function ($) {
 
 jQuery(document).ready(function ($) {
   $('.card-text').each(function (i) {
-    len = $(this).text().length;
+    var len = $(this).text().length;
     if (len > 164) {
       $(this).text($(this).text().substr(0, 164) + '...');
     }
