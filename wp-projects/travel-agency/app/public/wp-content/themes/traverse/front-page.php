@@ -49,8 +49,8 @@ $custom_query_slide = new WP_Query($args);
             </div>
 
             <div class="col-lg-7 col-md-8">
-              <div id="back-hero-image" style="background-image: url('assets/images/shapetwo2.png')">
-                <div class="hero-image-container" style="mask: url('assets/images/mask1.svg');-webkit-mask: url('assets/images/mask1.svg')">
+              <div id="back-hero-image">
+                <div class="hero-image-container">
                   <img
                     src="<?php echo $slide_image['url']; ?>"
                     alt="<?php echo $slide_image['alt']; ?>">
