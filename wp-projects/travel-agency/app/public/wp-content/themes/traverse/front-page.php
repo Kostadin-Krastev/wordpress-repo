@@ -72,68 +72,79 @@ $custom_query_slide = new WP_Query($args);
   <!--------------------------------------------------------- Hero Section End ------------------------------------------------->
 
   <!---------------------------------Help section start---------------------------------------------->
+  <?php 
+    $help = get_field('help');
+
+    if($help):
+      $primary_title = $help['primary_title'];
+      $secondary_title = $help['secondary_title'];
+      $first_icon = $help['first_icon'];
+      $second_icon = $help['second_icon'];
+      $third_icon = $help['third_icon'];
+      $fourth_icon = $help['fourth_icon'];
+  ?>
   <section id="help">
     <div class="heading"><img
-        src="assets/images/rectangles.svg" />
+        src="<?php bloginfo('template_directory'); ?>/assets/images/rectangles.svg" />
       <h2>
-        We help you with
+        <?php echo $primary_title; ?>
       </h2>
     </div>
     <div class="headingShadow">
-      <h1>We help you with</h1>
+      <h1><?php echo $primary_title; ?></h1>
     </div>
 
     <!-- Bubbles Row Start -->
     <div id="help-row-container">
-      <h4>Traverse helps with :</h4>
+      <h4><?php echo $secondary_title; ?></h4>
       <div class="row">
         <div class="col-md-3 col-sm-6">
           <div class="help-bubble-container">
             <div class="help-dashed-container">
               <div>
                 <img
-                  src="assets/images/tax.svg"
+                  src="<?php echo $first_icon['icon']; ?>"
                   alt="icon" class="help-images">
               </div>
             </div>
           </div>
-          <p>Book your flight & purchace your flight insurrance.</p>
+          <p><?php echo $first_icon['text']; ?></p>
         </div>
         <div class="col-md-3 col-sm-6">
           <div class="help-bubble-container">
             <div class="help-dashed-container">
               <div>
                 <img
-                  src="assets/images/conflict.svg"
+                  src="<?php echo $second_icon['icon']; ?>"
                   alt="icon" class="help-images">
               </div>
             </div>
           </div>
-          <p>Estimate your trip expanses & taking care of extras.</p>
+          <p><?php echo $second_icon['text']; ?></p>
         </div>
         <div class="col-md-3 col-sm-6">
           <div class="help-bubble-container">
             <div class="help-dashed-container">
               <div>
                 <img
-                  src="assets/images/document.svg"
+                  src="<?php echo $third_icon['icon']; ?>"
                   alt="icon" class="help-images">
               </div>
             </div>
           </div>
-          <p>Plan a custom vacation anywhere in the world.</p>
+          <p><?php echo $third_icon['text']; ?></p>
         </div>
         <div class="col-md-3 col-sm-6">
           <div class="help-bubble-container">
             <div class="help-dashed-container">
               <div>
                 <img
-                  src="assets/images/next.svg"
+                  src="<?php echo $fourth_icon['icon']; ?>"
                   alt="icon" class="help-images">
               </div>
             </div>
           </div>
-          <p>Get personalized advice at any time.</p>
+          <p><?php echo $fourth_icon['text']; ?></p>
         </div>
       </div>
     </div>
@@ -168,6 +179,9 @@ $custom_query_slide = new WP_Query($args);
       </div>
     </div>
   </section>
+  <?php 
+    endif;
+  ?>
   <!--Help section End************************************************************** -->
 
   <!---------------------------------Steps section start---------------------------------------------->
