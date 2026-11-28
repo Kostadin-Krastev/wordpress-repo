@@ -1,11 +1,10 @@
 <?php get_header();?>
 <!----------------- HERO SECTION -------------------->
-<?php 
-$args = array (
-  'post_type' => 'hero_section',
-  'post_per_page' => 5 // Max number number of items to retrieve
+<?php
+$args = array(
+  'post_type'      => 'hero_section',
+  'posts_per_page' => 5,
 );
-
 $custom_query_slide = new WP_Query($args);
 ?>
 <section id="hero">
@@ -13,7 +12,18 @@ $custom_query_slide = new WP_Query($args);
 
     <div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">
       <div class="carousel-inner">
-      
+        <?php
+           $i = 0;
+            if ($custom_query_slide->have_posts()) :
+            while ($custom_query_slide->have_posts()) :
+             $custom_query_slide->the_post();
+            $i++;
+            $slide_image     = get_field('slide_image');
+            $big_title       = get_field('big_title');
+            $secondary_title = get_field('secondary_title');
+            $paragraph       = get_field('paragraph');
+            $button_title    = get_field('button_title');
+            ?>
         <div class="carousel-item">
           <div class="row">
             <div class="col-lg-5 col-md-4 ">
@@ -22,17 +32,17 @@ $custom_query_slide = new WP_Query($args);
                 <div class="hero-big-text-container">
                   <div class="hero-title-container">
                     <h2>
-                      Discover Our Destinations !
+                      <?php echo $secondary_title; ?>
                     </h2>
                     <h1>
-                      Your Favorite Agency
+                      <?php echo $big_title; ?>
                     </h1>
                   </div>
                   <h4>
-                    Whether you want to explore exotic destination, or relax in luxury !
+                    <?php echo $paragraph ?>
                   </h4>
                   <div>
-                    <a href="#" class="btn faqButton" role="button">Explore Now</a>
+                    <a href="#" class="btn faqButton" role="button"><?php echo $button_title ?></a>
                   </div>
                 </div>
               </div>
@@ -42,14 +52,18 @@ $custom_query_slide = new WP_Query($args);
               <div id="back-hero-image" style="background-image: url('assets/images/shapetwo2.png')">
                 <div class="hero-image-container" style="mask: url('assets/images/mask1.svg');-webkit-mask: url('assets/images/mask1.svg')">
                   <img
-                    src="assets/images/slide_2.jpg"
-                    alt="Second slide">
+                    src="<?php echo $slide_image['url']; ?>"
+                    alt="<?php echo $slide_image['alt']; ?>">
                 </div>
               </div>
             </div>
           </div>
         </div>
-
+            <?php 
+            endwhile;
+            wp_reset_postdata();
+          endif;
+            ?>
       </div>
     </div>
   </section>
