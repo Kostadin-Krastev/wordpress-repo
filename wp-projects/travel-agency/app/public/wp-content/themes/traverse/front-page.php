@@ -197,20 +197,20 @@ $custom_query_slide = new WP_Query($args);
   <!---------------------------------Steps section start---------------------------------------------->
   <section id="steps">
     <div class="heading"><img
-        src="assets/images/rectangles.svg" />
+        src="<?php bloginfo('template_directory') ?>/assets/images/rectangles.svg" />
       <h2>
-        How it works
+        <?php echo $primary_title; ?>
       </h2>
     </div>
     <div class="headingShadow">
-      <h1>How it works</h1>
+      <?php if($primary_title) : ?>
+      <h1><?php echo $primary_title; ?></h1>
+      <?php endif ?>
     </div>
     <div id="steps-text-container">
-      <p>Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a piece of classical Latin
-        literature from 45 BC, making it over 2000 years old. Richard McClintock, a Latin professor at Hampden-Sydney
-        College in Virginia, looked up one of the more obscure Latin words, consectetur, from a Lorem Ipsum passage, and
-        going through the cites of the word in classical literature, discovered the undoubtable source.
-      </p>
+      <?php if($paragraph) : ?>
+      <p><?php echo $paragraph; ?></p>
+      <?php endif ?>
     </div>
     <div id="steps-big-container">
       <div id="steps-circles-container">
@@ -298,6 +298,9 @@ $custom_query_slide = new WP_Query($args);
       <a href="#" class="btn" role="button">Lorem Ipsum</a>
     </div>
   </section>
+  <?php 
+    endif;
+  ?>
   <!---------------------------------Steps section End---------------------------------------------->
   <!--FAQ section ************************************************************** -->
   <section id="faq">
