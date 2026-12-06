@@ -180,6 +180,17 @@ $custom_query_slide = new WP_Query($args);
   </section>
   <?php 
     endif;
+    $how_it_works = get_field('how_it_works');
+    if($how_it_works):
+      $primary_title = $how_it_works['primary_title'];
+      $paragraph = $how_it_works['paragraph'];
+      $button_title = $how_it_works['button_title'];
+      $button_link = $how_it_works['button_link'];
+      $first_step = $how_it_works['first_step'];
+      $second_step = $how_it_works['second_step'];
+      $third_step = $how_it_works['third_step'];
+      $fourth_step = $how_it_works['fourth_step'];
+
   ?>
   <!--Help section End************************************************************** -->
 
