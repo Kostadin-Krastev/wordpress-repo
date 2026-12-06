@@ -82,6 +82,9 @@ $custom_query_slide = new WP_Query($args);
       $second_icon = $help['second_icon'];
       $third_icon = $help['third_icon'];
       $fourth_icon = $help['fourth_icon'];
+      $another_title = $help['another_title'];
+      $description = $help['description'];
+      $help_image = $help['help_image'];
   ?>
   <section id="help">
     <div class="heading"><img
@@ -151,10 +154,10 @@ $custom_query_slide = new WP_Query($args);
     <div id="help-row-two-container">
       <div class="row">
         <div class="col-lg-6">
-          <div class="back-help-image" style="background-image:url('assets/images/shapetwo2.png');">
-            <div class="help-image-container" style=" mask:url('assets/images/shape2-mask.svg');-webkit-mask:url('assets/images/shape2-mask.svg')">
+          <div class="back-help-image">
+            <div class="help-image-container">
               <img
-                src="assets/images/destinations.jpg"
+                src="<?php echo $help_image; ?>"
                 alt="next" style="width:100%;height:100%" />
             </div>
           </div>
@@ -162,17 +165,13 @@ $custom_query_slide = new WP_Query($args);
         <div class="col-lg-6">
           <div>
             <div class="heading"><img
-                src="assets/images/rectangles.svg" />
+                src="<?php bloginfo('template_directory'); ?>/assets/images/rectangles.svg" />
               <h2>
-                Destinations to discover
+                <?php echo $another_title; ?>
               </h2>
             </div>
             <p>
-              Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the
-              industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and
-              scrambled it to make a type specimen book. Lorem Ipsum is simply dummy text of the printing and
-              typesetting industry. Lorem Ipsum has been the industry’s standard dummy text ever since the 1500s, when
-              an unknown printer took a galley of type and scrambled it to make a type specimen book.
+              <?php echo $description ?>
             </p>
           </div>
         </div>
