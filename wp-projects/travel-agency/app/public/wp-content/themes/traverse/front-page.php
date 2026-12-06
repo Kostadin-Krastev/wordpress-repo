@@ -232,7 +232,7 @@ $custom_query_slide = new WP_Query($args);
             <img
               src="<?php echo $first_step_icon; ?>"
               class="steps-icons" />
-              <?php endif ?>
+              <?php endif; ?>
             <div class="step-light-text">
               <?php if($first_step_title) : ?>
               <h5><?php echo $first_step_title; ?></h5>
@@ -241,7 +241,7 @@ $custom_query_slide = new WP_Query($args);
               if($first_step_text) :
               ?>
               <p><?php echo $first_step_text; ?></p>
-              <?php endif ?>
+              <?php endif; ?>
             </div>
           </div>
         </div>
@@ -250,17 +250,28 @@ $custom_query_slide = new WP_Query($args);
             <span class="step-number-text">02</span>
           </div>
           <img
-            src="assets/images/circleArrow.svg"
+            src="<?php bloginfo('template_directory'); ?>/assets/images/circleArrow.svg"
             style="width: 100%;" />
+            <?php 
+            $second_step_title = $second_step['step_title'];
+            $second_step_text = $second_step['step_title'];
+            $second_step_icon = $second_step['icon'];
+            ?>
           <div class="steps-white-circle">
+            <?php if($second_step_icon) : ?>
             <img
-              src="assets/images/attendance.svg"
+              src="<?php echo $second_step_icon; ?>"
               class="steps-icons" />
+              <?php endif; ?>
             <div class="step-dark-text">
-              <h5>Step 2.</h5>
-              <p>
-                Lorem Ipsum
-              </p>
+              <?php if($second_step_title) : ?>
+              <h5><?php echo $second_step_title ?></h5>
+              <?php 
+              endif;
+              If($second_step_text) : 
+              ?>
+              <p><?php echo $second_step_text; ?></p>
+              <?php endif; ?>
             </div>
           </div>
         </div>
