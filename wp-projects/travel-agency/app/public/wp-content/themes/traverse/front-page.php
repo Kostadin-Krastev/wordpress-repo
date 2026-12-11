@@ -280,18 +280,30 @@ $custom_query_slide = new WP_Query($args);
             <span class="step-number-text">03</span>
           </div>
           <img
-            src="assets/images/circleArrow.svg"
+            src="<?php bloginfo('template_directory'); ?>/assets/images/circleArrow.svg"
             style="width: 100%;" />
-
+              <?php 
+              $third_step_title = $third_step['step_title'];
+              $third_step_text = $third_step['step_text'];
+              $third_step_icon = $third_step['icon'];
+              ?>
           <div class="steps-white-circle">
+            <?php if($third_step_icon) : ?>
             <img
-              src="assets/images/question.svg"
+              src="<?php echo $third_step_icon; ?>"
               class="steps-icons" />
+              <?php endif ?>
             <div class="step-light-text">
-              <h5>Step 3.</h5>
+              <?php if($third_step_title) : ?>
+              <h5><?php echo $third_step_title; ?></h5>
+              <?php 
+              endif;
+              if($third_step_text) :
+              ?>
               <p>
-                Lorem Ipsum
+                <?php echo $third_step_text; ?>
               </p>
+              <?php endif ?>
             </div>
           </div>
         </div>
