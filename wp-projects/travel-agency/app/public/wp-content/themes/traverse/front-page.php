@@ -254,7 +254,7 @@ $custom_query_slide = new WP_Query($args);
             style="width: 100%;" />
             <?php 
             $second_step_title = $second_step['step_title'];
-            $second_step_text = $second_step['step_title'];
+            $second_step_text = $second_step['step_text'];
             $second_step_icon = $second_step['icon'];
             ?>
           <div class="steps-white-circle">
