@@ -342,7 +342,9 @@ $custom_query_slide = new WP_Query($args);
       </div>
     </div>
     <div class="steps-btn-container">
-      <a href="#" class="btn" role="button">Lorem Ipsum</a>
+      <?php if($button_title && $button_link) :?>
+      <a href="<?php echo $button_link; ?>" class="btn" role="button"><?php echo $button_title; ?></a>
+      <?php endif; ?>
     </div>
   </section>
   <?php 
