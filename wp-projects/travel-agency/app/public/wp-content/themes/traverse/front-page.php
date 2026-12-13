@@ -354,7 +354,7 @@ $custom_query_slide = new WP_Query($args);
   <!--FAQ section ************************************************************** -->
   <section id="faq">
     <div class="heading"><img
-        src="assets/images/rectangles.svg" />
+        src="<?php bloginfo('template_directory'); ?>/assets/images/rectangles.svg" />
       <h2>FAQ</h2>
     </div>
     <div class="headingShadow">
