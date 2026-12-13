@@ -353,7 +353,7 @@ $custom_query_slide = new WP_Query($args);
     $args = array (
       'post_type' => 'faq',
       'posts_per_page' => 15 // Max number of items to retrieve
-    )
+    );
     $custom_query_faq = new WP_Query($args);
   ?>
   <!---------------------------------Steps section End---------------------------------------------->
@@ -361,10 +361,14 @@ $custom_query_slide = new WP_Query($args);
   <section id="faq">
     <div class="heading"><img
         src="<?php bloginfo('template_directory'); ?>/assets/images/rectangles.svg" />
-      <h2>FAQ</h2>
+        <?php if($faq_section_title) : ?>
+      <h2><?php echo $faq_section_title; ?></h2>
+      <?php endif; ?>
     </div>
     <div class="headingShadow">
-      <h1>FAQ</h1>
+      <?php if($faq_section_title) : ?>
+      <h1><?php echo $faq_section_title; ?></h1>
+      <?php endif; ?>
     </div>
     <div class="halfCircle"></div>
     <div class="quarterCircle"></div>
