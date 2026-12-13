@@ -349,6 +349,12 @@ $custom_query_slide = new WP_Query($args);
   </section>
   <?php 
     endif;
+    $faq_section_title = get_field('faq_section_title');
+    $args = array (
+      'post_type' => 'faq',
+      'posts_per_page' => 15 // Max number of items to retrieve
+    )
+    $custom_query_faq = new WP_Query($args);
   ?>
   <!---------------------------------Steps section End---------------------------------------------->
   <!--FAQ section ************************************************************** -->
