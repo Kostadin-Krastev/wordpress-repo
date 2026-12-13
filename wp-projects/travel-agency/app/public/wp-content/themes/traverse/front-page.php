@@ -377,11 +377,21 @@ $custom_query_slide = new WP_Query($args);
       <div class="col-xl-12 col-lg-12 col-md-12">
         <div class="container">
           <!-- Accordion Starts-->
+           <?php 
+           If($custom_query_faq->have_posts()) :
+              while($custom_query_faq->have_posts()) :
+                $custom_query_faq->the_post();
+                $question_one = $question_one['question'];
+                // $question = get_field('question');
+                // $answer = get_field('answer'); Тоя глупак е направил само един въпрос и отговор. Трябва да открия как да покажа всичките, които са групирани във Въпрос 1, Въпрос 2 и т.н.
+           ?>
           <div class="acc">
             <div class="questionContainer">
+              <?php if($question_one) : ?>
               <h5>
-                Why do I need travel agency ?
+                <?php echo $question_one; ?>
               </h5>
+              <?php endif; ?>
               <i class="fas fa-chevron-down fa-lg chevron"></i>
             </div>
             <div class="content">
@@ -445,6 +455,11 @@ $custom_query_slide = new WP_Query($args);
               </div>
             </div>
           </div>
+          <?php 
+          endwhile;
+          wp_reset_postdata();
+          endif;
+          ?>
         </div>
       </div>
     </div>
