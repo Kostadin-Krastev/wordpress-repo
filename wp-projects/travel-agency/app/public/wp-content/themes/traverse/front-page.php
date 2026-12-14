@@ -355,6 +355,12 @@ $custom_query_slide = new WP_Query($args);
       'posts_per_page' => 15 // Max number of items to retrieve
     );
     $custom_query_faq = new WP_Query($args);
+    $question_answear = get_field('qa');
+    if($question_answear) :
+      $first_question = $question_answear['first_question'];
+      $second_question = $question_answear['second_question'];
+      $third_question = $question_answear['third_question'];
+      $fourth_question = $question_answear['fourth_question'];
   ?>
   <!---------------------------------Steps section End---------------------------------------------->
   <!--FAQ section ************************************************************** -->
@@ -378,16 +384,14 @@ $custom_query_slide = new WP_Query($args);
         <div class="container">
           <!-- Accordion Starts-->
            <?php 
-           If($custom_query_faq->have_posts()) :
-              while($custom_query_faq->have_posts()) :
-                $custom_query_faq->the_post();
-                $question_one = $question_one['question'];
-                // $question = get_field('question');
-                // $answer = get_field('answer'); Тоя глупак е направил само един въпрос и отговор. Трябва да открия как да покажа всичките, които са групирани във Въпрос 1, Въпрос 2 и т.н.
+          //  If($custom_query_faq->have_posts()) :
+          //     while($custom_query_faq->have_posts()) :
+          //       $custom_query_faq->the_post();
+          //       $question_one = $first_question['question'];
            ?>
           <div class="acc">
             <div class="questionContainer">
-              <?php if($question_one) : ?>
+              <!-- <?php if($question_one) : ?> -->
               <h5>
                 <?php echo $question_one; ?>
               </h5>
@@ -456,7 +460,7 @@ $custom_query_slide = new WP_Query($args);
             </div>
           </div>
           <?php 
-          endwhile;
+          // endwhile;
           wp_reset_postdata();
           endif;
           ?>
