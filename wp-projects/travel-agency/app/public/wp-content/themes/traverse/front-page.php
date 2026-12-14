@@ -391,7 +391,10 @@ $custom_query_slide = new WP_Query($args);
            ?>
           <div class="acc">
             <div class="questionContainer">
-              <!-- <?php if($question_one) : ?> -->
+              <?php 
+              $question_one = $first_question['question'];
+              if($question_one) :
+              ?>
               <h5>
                 <?php echo $question_one; ?>
               </h5>
@@ -400,11 +403,14 @@ $custom_query_slide = new WP_Query($args);
             </div>
             <div class="content">
               <div class="content-inner">
+                <?php 
+                $answear_one = $first_question['answear'];
+                If($answear_one) :
+                ?>
                 <p>
-                  Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the
-                  industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type
-                  and scrambled it to make a type specimen book.
+                  <?php echo $answear_one; ?>
                 </p>
+                <?php endif; ?>
               </div>
             </div>
           </div>
