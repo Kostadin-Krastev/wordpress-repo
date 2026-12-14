@@ -416,18 +416,26 @@ $custom_query_slide = new WP_Query($args);
           </div>
           <div class="acc">
             <div class="questionContainer">
+              <?php 
+              $question_two = $second_question['question'];
+              if($question_two) :
+              ?>
               <h5>
-                Why should I book a trip with Traverse ?
+                <?php echo $question_two; ?>
               </h5>
+              <?php endif ?>
               <i class="fas fa-chevron-down fa-lg chevron"></i>
             </div>
             <div class="content">
               <div class="content-inner">
+                <?php 
+                $answear_two = $second_question['answear'];
+                if($answear_two) :
+                ?>
                 <p>
-                  Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the
-                  industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type
-                  and scrambled it to make a type specimen book.
+                  <?php echo $answear_two; ?>
                 </p>
+                <?php endif; ?>
               </div>
             </div>
           </div>
