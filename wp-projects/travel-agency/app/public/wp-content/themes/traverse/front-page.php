@@ -383,12 +383,6 @@ $custom_query_slide = new WP_Query($args);
       <div class="col-xl-12 col-lg-12 col-md-12">
         <div class="container">
           <!-- Accordion Starts-->
-           <?php 
-          //  If($custom_query_faq->have_posts()) :
-          //     while($custom_query_faq->have_posts()) :
-          //       $custom_query_faq->the_post();
-          //       $question_one = $first_question['question'];
-           ?>
           <div class="acc">
             <div class="questionContainer">
               <?php 
@@ -466,23 +460,30 @@ $custom_query_slide = new WP_Query($args);
           </div>
           <div class="acc">
             <div class="questionContainer">
+              <?php 
+              $question_four = $fourth_question['question'];
+              if($question_four) :
+              ?>
               <h5>
-                Do I pay extra to use your travel agency ?
+                <?php echo $question_four; ?>
               </h5>
+              <?php endif ?>
               <i class="fas fa-chevron-down fa-lg chevron"></i>
             </div>
             <div class="content">
               <div class="content-inner">
+                <?php 
+                $answear_four = $fourth_question['answear'];
+                if($answear_four) :
+                ?>
                 <p>
-                  Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the
-                  industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type
-                  and scrambled it to make a type specimen book.
+                  <?php echo $answear_four; ?>
                 </p>
+                <?php endif; ?>
               </div>
             </div>
           </div>
           <?php 
-          // endwhile;
           wp_reset_postdata();
           endif;
           ?>
