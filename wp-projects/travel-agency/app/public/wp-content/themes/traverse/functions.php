@@ -32,6 +32,7 @@ add_action('wp_enqueue_scripts', 'load_scripts');
 // Add theme support
 add_theme_support('menus');
 add_theme_support('widgets');
+add_theme_support('post-thumbnails');
 
 // Register menu's location's
 register_nav_menus(
