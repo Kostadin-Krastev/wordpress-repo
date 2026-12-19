@@ -498,7 +498,7 @@ $custom_query_slide = new WP_Query($args);
   <!--Blog section ************************************************************** -->
   <section id="blog">
     <div class="heading"><img
-        src="assets/images/rectangles.svg" />
+        src="<?php bloginfo('template_directory'); ?>/assets/images/rectangles.svg" />
       <h2>Latest News</h2>
     </div>
     <div class="headingShadow blogHeadingShadow">
